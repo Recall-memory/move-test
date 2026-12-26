@@ -1,0 +1,18 @@
+name: App test
+on:
+  push:
+    branches: [app-test]
+permissions:
+  contents: write
+concurrency: app-test
+jobs:
+  app:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash app-test/run.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - if: always()
+        run: cat ~/move-test/app.log
